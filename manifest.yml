@@ -3,12 +3,14 @@ modules:
     - key: bus-factor-radar-page
       title: Bus Factor Radar
       resource: radar-page
+      render: native
       resolver:
         function: resolver
   jira:issuePanel:
     - key: bus-factor-issue-panel
       title: Who else knows this?
       resource: issue-panel
+      render: native
       resolver:
         function: resolver
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
@@ -33,6 +35,7 @@ modules:
         - create-continuity-tasks
   action:
     - key: analyze-bus-factor
+      name: Analyze bus factor
       function: agent-analyze
       actionVerb: GET
       description: Returns the bus factor and top contributors for every knowledge area, weakest first.
@@ -43,6 +46,7 @@ modules:
           required: false
           description: Jira project key. Optional; defaults to the project the radar was set up for.
     - key: simulate-absence
+      name: Simulate absence
       function: agent-simulate
       actionVerb: GET
       description: Shows which areas lose knowledge coverage and which open issues are stranded if the named people are absent.
@@ -58,6 +62,7 @@ modules:
           required: false
           description: Jira project key. Optional.
     - key: create-continuity-tasks
+      name: Create continuity tasks
       function: agent-create-tasks
       actionVerb: CREATE
       description: Creates pairing and documentation tasks in Jira for the areas at risk if a person is absent. Only call after the user confirms.
