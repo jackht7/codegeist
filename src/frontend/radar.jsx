@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import ForgeReconciler, { Box, Button, Code, DynamicTable, Heading, Inline, Link, Lozenge, SectionMessage, Select, Spinner, Stack, Strong, Text, xcss } from '@forge/react';
+import ForgeReconciler, { Box, Button, DynamicTable, Heading, Inline, Link, Lozenge, SectionMessage, Select, Spinner, Stack, Strong, Text, xcss } from '@forge/react';
 import { invoke } from '@forge/bridge';
 
 const LOZENGE = { red: 'removed', orange: 'moved', green: 'success', unknown: 'default' };
@@ -153,16 +153,12 @@ const App = () => {
                   />
                 )}
                 <SectionMessage appearance="information" title="Action plan">
-                  <Stack space="space.100">
+                  <Stack space="space.150">
                     <Text><Strong>1.</Strong> Look at the areas marked "Goes dark" or "At risk". They need a second person.</Text>
-                    {sim.stranded.length > 0 && (
-                      <Text><Strong>2.</Strong> Open each issue above and reassign it to the suggested backup, or agree who takes it over.</Text>
-                    )}
-                    <Text><Strong>{sim.stranded.length > 0 ? '3.' : '2.'}</Strong> Or let the Continuity Coach do it. In Jira, open Rovo Chat from the top menu, open the agent picker, choose Browse agents, and enable Continuity Coach. Then send this message:</Text>
-                    <Code>{`Make a handover plan for ${absentNames}`}</Code>
-                    <Text>
-                      The coach asks you to confirm, then creates pairing and documentation tasks in this project, labelled "continuity", for each area at risk.
-                    </Text>
+                    <Text><Strong>2.</Strong> Then:</Text>
+                    <Inline>
+                      <Button appearance="primary">{`Make a handover plan for ${absentNames}`}</Button>
+                    </Inline>
                   </Stack>
                 </SectionMessage>
               </Stack>
