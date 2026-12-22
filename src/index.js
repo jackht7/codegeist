@@ -3,7 +3,7 @@ import { analyse, simulateAbsence, allPeople } from './scoring.js';
 import { clearDemo, getIssueAreas, loadActivity, saveSettings, seedDemo } from './service.js';
 
 // Works whether the bundler hands us the class, a default wrapper, or a namespace object.
-const Resolver = [ResolverModule.default?.default, ResolverModule.default, ResolverModule.Resolver].find((x) => typeof x === 'function');
+const Resolver = [ResolverModule.default?.default, ResolverModule.default].find((x) => typeof x === 'function');
 const resolver = new Resolver();
 
 const projectKeyOf = (req) => req.context?.extension?.project?.key;
