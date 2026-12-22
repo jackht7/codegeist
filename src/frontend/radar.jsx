@@ -100,11 +100,6 @@ const App = () => {
           {busy && <Spinner size="small" />}
         </Inline>
 
-        <Inline space="space.100" alignBlock="center">
-          <Lozenge appearance={state?.mode === 'demo' ? 'new' : 'inprogress'}>{state?.mode === 'demo' ? 'Demo data' : 'Live Jira data'}</Lozenge>
-          <Text>Project: {state?.projectKey || 'unknown'}</Text>
-        </Inline>
-
         <Text>
           Where does only one person hold the context? This is a team-resilience view built from Jira activity, not a measure of individual performance.
         </Text>
@@ -157,12 +152,6 @@ const App = () => {
                     rows={strandedRows}
                   />
                 )}
-                {sim.stranded.length > 0 && state?.mode === 'demo' && (
-                  <Text>
-                    Demo mode: these issues show as unassigned in Jira. Their owners are simulated names from the demo history.
-                  </Text>
-                )}
-
                 <SectionMessage appearance="information" title="Action plan">
                   <Stack space="space.100">
                     <Text><Strong>1.</Strong> Look at the areas marked "Goes dark" or "At risk". They need a second person.</Text>

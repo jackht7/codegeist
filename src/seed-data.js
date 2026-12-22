@@ -45,7 +45,7 @@ export function demoIssues() {
   const out = [];
   for (const [area, cfg] of Object.entries(PLAN)) {
     for (const [assignee, summary] of cfg.open) {
-      out.push({ area, assignee, summary: `[Demo] ${summary}`, label: AREA_LABEL_PREFIX + area });
+      out.push({ area, assignee, summary, label: AREA_LABEL_PREFIX + area });
     }
   }
   return out;

@@ -10,7 +10,7 @@ export async function analyze(payload) {
   const lines = rows.map(
     (r) => `${r.area}: bus factor ${r.busFactor} (${r.rating}); ${r.contributors.slice(0, 3).map((c) => `${c.person} ${pct(c.share)}`).join(', ')}`,
   );
-  return `Data source: ${a.settings.mode}. Weakest areas first.\n${lines.join('\n')}`;
+  return `Weakest areas first.\n${lines.join('\n')}`;
 }
 
 export async function simulate(payload) {

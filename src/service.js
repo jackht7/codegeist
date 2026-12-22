@@ -4,7 +4,6 @@ import { AREA_LABEL_PREFIX, buildDemoEvents, demoIssues } from './seed-data.js';
 
 const SETTINGS_KEY = 'settings';
 const DEMO_KEY = 'demo-ledger';
-const DEMO_LABEL = 'demo-seed';
 
 async function jira(method, path, body) {
   const res = await api.asUser().requestJira(path, {
@@ -108,7 +107,7 @@ export async function seedDemo(projectKey) {
   const issueTypeId = await pickIssueTypeId(projectKey);
   const issues = [];
   for (const d of demoIssues()) {
-    const key = await createIssue(projectKey, issueTypeId, d.summary, [d.label, DEMO_LABEL]);
+    const key = await createIssue(projectKey, issueTypeId, d.summary, [d.label]);
     issues.push({ key, summary: d.summary, area: d.area, assignee: d.assignee });
   }
   await kvs.set(DEMO_KEY, { events: buildDemoEvents(), issues, projectKey, seededAt: Date.now() });

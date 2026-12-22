@@ -45,7 +45,7 @@ Jira data only. No Bitbucket. Everything runs on Forge, with no servers of your 
    | reporting | Green, five people around 20% each |
 
 4. **What if.** Pick Marco. Deployment should show "Goes dark" and 2 stranded issues.
-5. **Issue panel.** Open one of the `[Demo] Rotate staging deploy keys` issues. The "Who else knows this?" panel shows deployment as red with the single-point-of-failure warning and a suggested backup (Sam).
+5. **Issue panel.** Open the `Rotate staging deploy keys` issue. The "Who else knows this?" panel shows deployment as red with the single-point-of-failure warning and a suggested backup (Sam).
 6. **Rovo.** Open Rovo chat, Agents, find **Continuity Coach**, enable it, then try:
    - "Which areas have a bus factor of 1?"
    - "What breaks if Marco is away?"
@@ -59,7 +59,7 @@ Jira data only. No Bitbucket. Everything runs on Forge, with no servers of your 
 A fresh dev site has one or two users and no history. A bus-factor tool with no history shows nothing, and judges install on empty sites. You also can't fake other people's activity through Jira: every issue you create is made by you, and dated today.
 
 ### How it works
-- **Real issues, fake people.** The seeder creates **15 real Jira issues** in the current project, each labelled `area-<name>` and `demo-seed`. These give the issue panel and the Rovo agent real things to point at.
+- **Real issues, fake people.** The seeder creates **15 real Jira issues** in the current project, each labelled `area-<name>`. These give the issue panel and the Rovo agent real things to point at.
 - **A synthetic activity ledger.** It stores about 100 backdated events, such as "Priya resolved a billing issue 40 days ago", in Forge storage under `demo-ledger`. These use fictional names: Priya, Marco, Lee, Ana, Sam. Demo mode scores this ledger. Live mode scores Jira. The two never mix.
 - **Backdating.** Events within the last ~70 days show current work. A few events from ~10 months ago show that old knowledge decays: with a 90-day half-life they count for almost nothing.
 - **Deterministic.** The data has no randomness, so every install shows the same picture, which makes the demo video reliable.
@@ -77,7 +77,7 @@ A fresh dev site has one or two users and no history. A bus-factor tool with no 
 ### Idempotency and cleanup
 - Pressing **Load demo data** again first deletes the earlier seeded issues, then recreates everything. It won't pile up duplicates.
 - **Remove demo data** deletes the issues and ledger and switches to live mode.
-- Seeded issues are all labelled `demo-seed`, so you can also find them with JQL: `labels = demo-seed`.
+- Seeded issues are tracked by key in the stored ledger, so Remove demo data deletes exactly those issues and nothing else.
 
 ### Known limits
 - Seeded issues are assigned to nobody in Jira. The fictional assignee lives only in the ledger.

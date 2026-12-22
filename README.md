@@ -69,7 +69,7 @@ When `forge install` asks, choose **Jira**, then enter your site, for example `y
 
 1. In Jira, create or open any project (company-managed or team-managed both work).
 2. In the project's left sidebar, open **Bus Factor Radar**.
-3. Press **Load demo data**. It takes about 15 seconds. This creates 15 `[Demo]` issues in the project and stores a fake activity history.
+3. Press **Load demo data**. It takes about 15 seconds. This creates 15 sample issues in the project and stores a fake activity history.
 4. You should see:
 
    | Area | Expected |
@@ -81,7 +81,7 @@ When `forge install` asks, choose **Jira**, then enter your site, for example `y
    | reporting | Green |
 
 5. **Simulator:** under "What if someone is away?", pick **Marco**. Deployment should show "Goes dark" and some open issues should be listed as stranded.
-6. **Issue panel:** open `[Demo] Rotate staging deploy keys`. The **Who else knows this?** panel shows a red rating and a single-point-of-failure warning.
+6. **Issue panel:** open `Rotate staging deploy keys`. The **Who else knows this?** panel shows a red rating and a single-point-of-failure warning.
 7. **Rovo agent:** in Rovo chat, open the agent selector, choose **Browse agents**, enable **Continuity Coach**, then try:
    - "Which areas have a bus factor of 1?"
    - "What breaks if Marco is away?"
