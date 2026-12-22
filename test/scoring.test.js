@@ -40,3 +40,16 @@ test('empty and tiny data do not crash', () => {
   const r = analyse([{ area: 'x', person: 'a', type: 'commented', ts: NOW }], NOW);
   assert.equal(r[0].rating, 'unknown');
 });
+
+test('tickets counts distinct tickets per area, not events', () => {
+  const rows = byArea(analyse(buildDemoEvents(NOW), NOW));
+  // billing: Priya 9 + Lee 1 resolved tickets (comments reuse those tickets)
+  assert.equal(rows.billing.tickets, 10);
+  const two = [
+    { area: 'x', person: 'a', type: 'resolved', ts: NOW, ticket: 'K-1' },
+    { area: 'x', person: 'a', type: 'assigned', ts: NOW, ticket: 'K-1' },
+    { area: 'x', person: 'b', type: 'commented', ts: NOW, ticket: 'K-1' },
+    { area: 'x', person: 'b', type: 'commented', ts: NOW, ticket: 'K-2' },
+  ];
+  assert.equal(analyse(two, NOW)[0].tickets, 2);
+});

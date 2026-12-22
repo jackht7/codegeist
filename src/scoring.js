@@ -21,7 +21,8 @@ export function scoreEvents(events, now = Date.now()) {
   for (const e of events) {
     const w = WEIGHTS[e.type];
     if (!w || !e.person || !e.area) continue;
-    const a = (areas[e.area] ||= { people: {}, total: 0 });
+    const a = (areas[e.area] ||= { people: {}, total: 0, tickets: new Set() });
+    if (e.ticket) a.tickets.add(e.ticket);
     const s = w * decay(e.ts, now);
     a.people[e.person] = (a.people[e.person] || 0) + s;
     a.total += s;
@@ -56,6 +57,7 @@ export function summariseArea(name, area) {
     enoughData,
     contributors: shares.map((s) => ({ person: s.person, share: Math.round(s.share * 100) })),
     evidence: Math.round(area.total * 10) / 10,
+    tickets: area.tickets ? area.tickets.size : 0,
   };
 }
 

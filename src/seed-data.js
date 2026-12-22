@@ -26,15 +26,16 @@ export function buildDemoEvents(now = Date.now()) {
   for (const [area, cfg] of Object.entries(PLAN)) {
     for (const [person, [done, comments]] of Object.entries(cfg.people)) {
       for (let i = 0; i < done; i++) {
-        events.push({ area, person, type: 'resolved', ts: when(70) });
-        events.push({ area, person, type: 'assigned', ts: when(70) });
+        const ticket = `${area}:${person}:${i}`;
+        events.push({ area, person, type: 'resolved', ts: when(70), ticket });
+        events.push({ area, person, type: 'assigned', ts: when(70), ticket });
       }
-      for (let i = 0; i < comments; i++) events.push({ area, person, type: 'commented', ts: when(70) });
+      for (let i = 0; i < comments; i++) events.push({ area, person, type: 'commented', ts: when(70), ticket: `${area}:${person}:${i % Math.max(done, 1)}` });
     }
     // Old activity (about 10 months ago) that should barely count after decay
     for (const [person, [done, comments]] of Object.entries(cfg.old || {})) {
-      for (let i = 0; i < done; i++) events.push({ area, person, type: 'resolved', ts: now - (300 + (i % 20)) * DAY });
-      for (let i = 0; i < comments; i++) events.push({ area, person, type: 'commented', ts: now - (310 + (i % 20)) * DAY });
+      for (let i = 0; i < done; i++) events.push({ area, person, type: 'resolved', ts: now - (300 + (i % 20)) * DAY, ticket: `${area}:old:${i}` });
+      for (let i = 0; i < comments; i++) events.push({ area, person, type: 'commented', ts: now - (310 + (i % 20)) * DAY, ticket: `${area}:old:${i % Math.max(done, 1)}` });
     }
   }
   return events;

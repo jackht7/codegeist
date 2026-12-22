@@ -11,6 +11,9 @@ const projectKeyOf = (req) => req.context?.extension?.project?.key;
 resolver.define('getState', async (req) => {
   const a = await loadActivity(projectKeyOf(req));
   const areas = analyse(a.events);
+  if (a.settings.mode === 'demo') {
+    for (const r of areas) r.tickets += a.openIssues.filter((i) => i.area === r.area).length;
+  }
   return {
     mode: a.settings.mode,
     projectKey: a.projectKey,

@@ -57,11 +57,11 @@ async function loadLive(projectKey) {
       const assignee = f.assignee?.displayName;
       for (const area of areas) {
         const created = Date.parse(f.created);
-        if (f.reporter?.displayName) events.push({ area, person: f.reporter.displayName, type: 'reported', ts: created });
-        if (assignee) events.push({ area, person: assignee, type: 'assigned', ts: created });
-        if (assignee && done) events.push({ area, person: assignee, type: 'resolved', ts: Date.parse(f.resolutiondate || f.created) });
+        if (f.reporter?.displayName) events.push({ area, person: f.reporter.displayName, type: 'reported', ts: created, ticket: issue.key });
+        if (assignee) events.push({ area, person: assignee, type: 'assigned', ts: created, ticket: issue.key });
+        if (assignee && done) events.push({ area, person: assignee, type: 'resolved', ts: Date.parse(f.resolutiondate || f.created), ticket: issue.key });
         for (const c of f.comment?.comments || []) {
-          if (c.author?.displayName) events.push({ area, person: c.author.displayName, type: 'commented', ts: Date.parse(c.created) });
+          if (c.author?.displayName) events.push({ area, person: c.author.displayName, type: 'commented', ts: Date.parse(c.created), ticket: issue.key });
         }
         if (!done) openIssues.push({ key: issue.key, summary: f.summary, area, assignee });
       }

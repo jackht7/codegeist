@@ -57,7 +57,7 @@ const App = () => {
       { key: 'area', content: <Strong>{r.area}</Strong> },
       { key: 'rating', content: <Lozenge appearance={LOZENGE[r.rating]}>{LABEL[r.rating]}</Lozenge> },
       { key: 'who', content: r.contributors.slice(0, 3).map((c) => `${c.person} ${c.share}%`).join(' · ') },
-      { key: 'ev', content: String(r.evidence) },
+      { key: 'ev', content: String(r.tickets) },
     ],
   }));
 
@@ -114,7 +114,7 @@ const App = () => {
           </SectionMessage>
         ) : (
           <DynamicTable
-            head={{ cells: [{ key: 'area', content: 'Area' }, { key: 'rating', content: 'Risk' }, { key: 'who', content: 'Who holds the knowledge' }, { key: 'ev', content: 'Evidence' }] }}
+            head={{ cells: [{ key: 'area', content: 'Area' }, { key: 'rating', content: 'Risk' }, { key: 'who', content: 'Who holds the knowledge' }, { key: 'ev', content: 'Total tickets' }] }}
             rows={rows}
           />
         )}
