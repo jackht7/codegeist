@@ -154,10 +154,9 @@ const App = () => {
                 )}
                 <SectionMessage appearance="information" title="Action plan">
                   <Stack space="space.150">
-                    <Text><Strong>1.</Strong> Look at the areas marked "Goes dark" or "At risk". They need a second person.</Text>
-                    <Text><Strong>2.</Strong> Then:</Text>
+                    <Text>Look at the areas marked "Goes dark" or "At risk". They need a second person.</Text>
                     <Inline>
-                      <Button appearance="primary">{`Make a handover plan for ${absentNames}`}</Button>
+                      <Button appearance="primary">Create handover plan</Button>
                     </Inline>
                   </Stack>
                 </SectionMessage>
